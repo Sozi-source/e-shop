@@ -1,53 +1,25 @@
-// /interfaces/index.ts
+// interfaces/product.ts
 
-export interface Review {
-  rating: number
-  comment: string
-  date: string
-  reviewerName: string
-  reviewerEmail: string
+import { CartContext } from "@/context/CartContext";
+
+export interface Categoryprops {
+  id: number;
+  name: string;
+  description: string;
 }
 
-export interface Dimensions {
-  width: number
-  height: number
-  depth: number
-}
-
-export interface Meta {
-  createdAt: string
-  updatedAt: string
-  barcode: string
-  qrCode: string
-}
-
-export interface productsProps {
-  id: number
-  title: string
-  description: string
-  category: string
-  price: number
-  discountPercentage: number
-  rating: number
-  stock: number
-  tags: string[]
-  brand: string
-  sku: string
-  weight: number
-  dimensions: Dimensions
-  warrantyInformation: string
-  shippingInformation: string
-  availabilityStatus: string
-  reviews: Review[]
-  returnPolicy: string
-  minimumOrderQuantity: number
-  meta: Meta
-  images: string[]
-  thumbnail: string
+export interface Productprops {
+  id: number;
+  category: Categoryprops;
+  name: string;
+  description: string;
+  price: string;        // you can also use number if API guarantees numeric
+  created_at: string;   // keep as string since it's an ISO date
 }
 
 export interface CartContextprops{
-  cart: productsProps[];
-  addToCart: (item:productsProps)=>void;
+  addToCart:(product:Productprops)=>void;
   removeFromCart: (id:number)=>void;
+  cart: Productprops[]
+
 }

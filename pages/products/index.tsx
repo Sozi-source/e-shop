@@ -1,4 +1,4 @@
-import { productsProps } from "@/interfaces"
+import { Productprops } from "@/interfaces"
 import { useState, useEffect } from "react"
 import ProductCard from "@/components/common/ProductCard"
 import { useCart } from "@/context/CartContext"
@@ -6,7 +6,7 @@ import Cart from "../cart"
 
 export default function ProductsPage(){
 
-    const[products, setProducts]=useState<productsProps[]>([])
+    const[products, setProducts]=useState<Productprops[]>([])
     const[loading, setLoading]=useState(true)
     const{cart}= useCart()
 
@@ -18,8 +18,8 @@ export default function ProductsPage(){
 
         const response = await fetch("https://alx-project-nexus-o9nx.onrender.com/api/products/")
         const data = await response.json()
-        setProducts(data.products)
-        console.log(data)
+        setProducts(data.results)
+        console.log(data.results)
             
         } catch (error) {
             console.error("error fetching products") 

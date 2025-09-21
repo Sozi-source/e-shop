@@ -1,7 +1,7 @@
 import React from "react";
 import { useCart } from "@/context/CartContext";
 import { useRouter } from "next/router";
-import Image from "next/image";
+
 
 
 
@@ -20,14 +20,11 @@ return(
                 {cart.map((item, index)=>(
                     <div key={index} className="flex items-center gap-4 border-b-1">
                         <div>
-                            <Image src={item.thumbnail} 
-                            alt={item.title} 
-                            height={100} 
-                            width={100} className="object-cover rounded-md"/>
+                           
                         </div>
 
                         <div className="flex-1">
-                            <h4 className="font-medium">{item.title} </h4>
+                            <h4 className="font-medium">{item.name} </h4>
                             <p className="text-sm text-gray-500">{item.price} </p>
 
                         <button onClick={()=>removeFromCart(item.id)} className="mt-3 text-red-500 font-extrabold hover:text-red-700">Remove</button>

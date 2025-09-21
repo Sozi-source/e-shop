@@ -1,4 +1,4 @@
-import { CartContextprops, productsProps } from "@/interfaces";
+import { CartContextprops, Productprops } from "@/interfaces";
 import { createContext, ReactNode, useContext, useState } from "react";
 
 
@@ -11,9 +11,9 @@ export const useCart =()=>{
 }
 
 export const CartProvider=({children}:{children:ReactNode})=>{
-    const[cart, setCart]= useState<productsProps[]>([])
+    const[cart, setCart]= useState<Productprops[]>([])
 
-    const addToCart=(item:productsProps)=>{
+    const addToCart=(item:Productprops)=>{
     setCart((prev)=>[...prev, item])
 }
 
