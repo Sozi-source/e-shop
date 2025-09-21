@@ -95,7 +95,7 @@ return(
 
          {/* Action */}
        <div className="flex gap-4 mt-4">
-        <button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition" onClick={()=>addToCart(product)}>
+        <button className="flex-1 bg-yellow-600 hover:bg-yellow-700 text-white py-2 rounded-lg transition" onClick={()=>addToCart(product)}>
           Add to Cart</button>
         <button className="flex-1 bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition">
           Buy Now</button>

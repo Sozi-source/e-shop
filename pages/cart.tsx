@@ -38,7 +38,7 @@ return(
                 {/* checkout */}
                 {cart.length >0 &&(
                     <div className="mt-6">
-                    <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold">
+                    <button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white py-3 rounded-lg font-semibold">
                     Proceed to Checkout
                     </button>
                     </div>
